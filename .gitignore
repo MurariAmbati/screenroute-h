@@ -1,0 +1,67 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# ── Virtual environments ──
+.venv/
+venv/
+env/
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Environment ──
+.env
+.env.local
+.env.production
+
+# ── Data (large files, PHI-sensitive) ──
+data/raw/*
+data/processed/*
+data/features/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/features/.gitkeep
+
+# ── Model checkpoints ──
+ml/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# ── Node / Frontend ──
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# ── Docker ──
+*.log
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+
+# ── Benchmark results ──
+benchmarks/results/*
+!benchmarks/results/.gitkeep
+
+# ── Notebook outputs ──
+notebooks/**/.ipynb_checkpoints/
+
+# ── DICOM test data ──
+*.dcm

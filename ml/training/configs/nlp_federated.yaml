@@ -1,0 +1,38 @@
+# made by murari ambati
+# Stage 5b/5c: NLP and Federated learning configuration
+nlp:
+  embedder:
+    model_name: "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract"
+    embedding_dim: 768
+    projection_dim: 256
+    max_length: 512
+
+  reasoner:
+    model_name: "microsoft/biogpt"
+    max_new_tokens: 512
+    temperature: 0.3
+    num_reasoning_steps: 5
+
+  training:
+    epochs: 10
+    learning_rate: 2.0e-5
+    batch_size: 16
+    warmup_steps: 100
+    weight_decay: 0.01
+
+federated:
+  num_sites: 5
+  rounds: 50
+  local_epochs: 3
+  strategy: fedavg  # fedavg | fedprox | fedbn
+  fedprox_mu: 0.01
+
+  privacy:
+    noise_multiplier: 1.0
+    max_grad_norm: 1.0
+    target_delta: 1.0e-5
+    budget_epsilon: 10.0
+
+  drift:
+    window_size: 100
+    z_threshold: 2.0

@@ -1,0 +1,43 @@
+# made by murari ambati
+# Stage 2: Imaging model training configuration
+backbone:
+  name: convnext_tiny
+  pretrained: true
+  grayscale: true
+  feature_dim: 768
+
+density:
+  num_classes: 4
+  ordinal: true  # CORAL ordinal regression
+
+detector:
+  num_classes: 3  # mass, calcification, architectural distortion
+  fpn_channels: 256
+  nms_threshold: 0.5
+  score_threshold: 0.3
+
+birads:
+  num_categories: 7
+  mc_dropout: 0.2
+  mc_samples: 20
+
+multi_view:
+  num_views: 4
+  cross_attention_heads: 8
+  bilateral_asymmetry: true
+
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  scheduler: cosine_warmup
+  warmup_epochs: 3
+
+augmentation:
+  random_crop: true
+  horizontal_flip: true
+  brightness_range: [0.9, 1.1]
+  contrast_range: [0.9, 1.1]
+  rotation_range: 10
+  mixup_alpha: 0.2

@@ -1,0 +1,35 @@
+# made by murari ambati
+# Stage 1: Risk model training configuration
+model:
+  name: bcsc
+  hidden_dim: 256
+  num_layers: 4
+  dropout: 0.3
+
+training:
+  epochs: 100
+  batch_size: 256
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: cosine
+  warmup_epochs: 5
+  gradient_clip: 1.0
+
+data:
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  stratify_by: cancer_5y
+
+evaluation:
+  metric: val_auc
+  mode: max
+  patience: 15
+  top_k_checkpoints: 3
+
+ensemble:
+  sub_models:
+    - bcsc
+    - gail
+    - tyrer_cuzick
+  meta_learner_hidden: 128

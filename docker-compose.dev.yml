@@ -1,0 +1,32 @@
+# made by murari ambati
+version: "3.9"
+
+services:
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_DB: screenroute
+      POSTGRES_USER: screenroute
+      POSTGRES_PASSWORD: dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./infrastructure/configs/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  fhir:
+    image: hapiproject/hapi:latest
+    ports:
+      - "8080:8080"
+
+  orthanc:
+    image: orthancteam/orthanc:24.5.1
+    ports:
+      - "8042:8042"
+      - "4242:4242"
+    volumes:
+      - ./infrastructure/configs/orthanc.json:/etc/orthanc/orthanc.json:ro

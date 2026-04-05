@@ -1,0 +1,69 @@
+[
+  {
+    "patient_id": "DEMO-001",
+    "screening_history": [
+      {"exam_age": 40, "exam_year": 2014, "modality": "mammogram", "assessment": 1, "density": "b", "callback": false, "cancer": false},
+      {"exam_age": 42, "exam_year": 2016, "modality": "mammogram", "assessment": 2, "density": "b", "callback": false, "cancer": false},
+      {"exam_age": 44, "exam_year": 2018, "modality": "mammogram", "assessment": 1, "density": "b", "callback": false, "cancer": false},
+      {"exam_age": 46, "exam_year": 2020, "modality": "mammogram", "assessment": 2, "density": "b", "callback": false, "cancer": false},
+      {"exam_age": 48, "exam_year": 2022, "modality": "mammogram", "assessment": 1, "density": "b", "callback": false, "cancer": false}
+    ]
+  },
+  {
+    "patient_id": "DEMO-002",
+    "screening_history": [
+      {"exam_age": 35, "exam_year": 2014, "modality": "mammogram", "assessment": 2, "density": "d", "callback": false, "cancer": false},
+      {"exam_age": 36, "exam_year": 2015, "modality": "mammogram", "assessment": 0, "density": "d", "callback": true, "cancer": false, "followup": "ultrasound", "followup_result": "benign_cyst"},
+      {"exam_age": 37, "exam_year": 2016, "modality": "mammogram", "assessment": 2, "density": "d", "callback": false, "cancer": false},
+      {"exam_age": 38, "exam_year": 2017, "modality": "mammogram", "assessment": 3, "density": "d", "callback": false, "cancer": false, "note": "probable_fibroadenoma"},
+      {"exam_age": 39, "exam_year": 2018, "modality": "mammogram", "assessment": 2, "density": "d", "callback": false, "cancer": false},
+      {"exam_age": 39, "exam_year": 2018, "modality": "mri", "assessment": 2, "callback": false, "cancer": false, "note": "supplemental_screening_started"},
+      {"exam_age": 40, "exam_year": 2019, "modality": "mammogram", "assessment": 0, "density": "d", "callback": true, "biopsy": true, "biopsy_result": "atypical_ductal_hyperplasia", "cancer": false},
+      {"exam_age": 41, "exam_year": 2020, "modality": "mammogram", "assessment": 1, "density": "d", "callback": false, "cancer": false},
+      {"exam_age": 41, "exam_year": 2020, "modality": "mri", "assessment": 2, "callback": false, "cancer": false},
+      {"exam_age": 42, "exam_year": 2021, "modality": "mammogram", "assessment": 2, "density": "d", "callback": false, "cancer": false},
+      {"exam_age": 43, "exam_year": 2022, "modality": "mammogram", "assessment": 1, "density": "d", "callback": false, "cancer": false},
+      {"exam_age": 44, "exam_year": 2023, "modality": "mammogram", "assessment": 2, "density": "d", "callback": false, "cancer": false}
+    ]
+  },
+  {
+    "patient_id": "DEMO-003",
+    "screening_history": [
+      {"exam_age": 25, "exam_year": 2017, "modality": "mri", "assessment": 2, "callback": false, "cancer": false, "note": "brca1_surveillance_started"},
+      {"exam_age": 26, "exam_year": 2018, "modality": "mammogram", "assessment": 1, "density": "c", "callback": false, "cancer": false},
+      {"exam_age": 26, "exam_year": 2018, "modality": "mri", "assessment": 2, "callback": false, "cancer": false},
+      {"exam_age": 27, "exam_year": 2019, "modality": "mammogram", "assessment": 1, "density": "c", "callback": false, "cancer": false},
+      {"exam_age": 27, "exam_year": 2019, "modality": "mri", "assessment": 3, "callback": false, "cancer": false, "note": "focus_of_enhancement_probably_benign"},
+      {"exam_age": 28, "exam_year": 2020, "modality": "mammogram", "assessment": 1, "density": "c", "callback": false, "cancer": false},
+      {"exam_age": 28, "exam_year": 2020, "modality": "mri", "assessment": 2, "callback": false, "cancer": false},
+      {"exam_age": 29, "exam_year": 2021, "modality": "mammogram", "assessment": 2, "density": "c", "callback": false, "cancer": false},
+      {"exam_age": 29, "exam_year": 2021, "modality": "mri", "assessment": 2, "callback": false, "cancer": false},
+      {"exam_age": 30, "exam_year": 2022, "modality": "mammogram", "assessment": 1, "density": "c", "callback": false, "cancer": false},
+      {"exam_age": 30, "exam_year": 2022, "modality": "mri", "assessment": 1, "callback": false, "cancer": false},
+      {"exam_age": 31, "exam_year": 2023, "modality": "mammogram", "assessment": 2, "density": "c", "callback": false, "cancer": false},
+      {"exam_age": 31, "exam_year": 2023, "modality": "mri", "assessment": 2, "callback": false, "cancer": false}
+    ]
+  },
+  {
+    "patient_id": "DEMO-004",
+    "screening_history": [
+      {"exam_age": 52, "exam_year": 2014, "modality": "mammogram", "assessment": 2, "density": "b", "callback": false, "cancer": false},
+      {"exam_age": 54, "exam_year": 2016, "modality": "mammogram", "assessment": 1, "density": "b", "callback": false, "cancer": false},
+      {"exam_age": 56, "exam_year": 2018, "modality": "mammogram", "assessment": 0, "density": "b", "callback": true, "biopsy": true, "cancer": false, "biopsy_result": "benign"},
+      {"exam_age": 57, "exam_year": 2019, "modality": "mammogram", "assessment": 5, "density": "b", "callback": true, "biopsy": true, "cancer": true, "cancer_type": "invasive_ductal", "stage": "IIA", "grade": 2, "er_positive": true, "pr_positive": true, "her2_negative": true},
+      {"exam_age": 58, "exam_year": 2020, "modality": "mammogram", "assessment": 1, "density": "b", "callback": false, "cancer": false, "note": "post_treatment_surveillance"},
+      {"exam_age": 59, "exam_year": 2021, "modality": "mammogram", "assessment": 2, "density": "b", "callback": false, "cancer": false},
+      {"exam_age": 60, "exam_year": 2022, "modality": "mammogram", "assessment": 1, "density": "b", "callback": false, "cancer": false},
+      {"exam_age": 61, "exam_year": 2023, "modality": "mammogram", "assessment": 2, "density": "b", "callback": false, "cancer": false}
+    ]
+  },
+  {
+    "patient_id": "DEMO-005",
+    "screening_history": [
+      {"exam_age": 42, "exam_year": 2011, "modality": "mammogram", "assessment": 1, "density": "c", "callback": false, "cancer": false},
+      {"exam_age": 47, "exam_year": 2016, "modality": "mammogram", "assessment": 2, "density": "c", "callback": false, "cancer": false, "note": "5_year_gap_due_to_access"},
+      {"exam_age": 51, "exam_year": 2020, "modality": "mammogram", "assessment": 0, "density": "c", "callback": true, "cancer": false, "note": "callback_lost_to_followup_45min_drive"},
+      {"exam_age": 54, "exam_year": 2023, "modality": "mammogram", "assessment": 2, "density": "c", "callback": false, "cancer": false}
+    ]
+  }
+]

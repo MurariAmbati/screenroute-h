@@ -1,0 +1,29 @@
+# made by murari ambati
+# Stage 5a: Causal inference configuration
+dag:
+  nodes: 18
+  edges: 22
+  interventions:
+    - screening_interval
+    - modality_type
+    - supplemental_screening
+
+estimators:
+  ipw:
+    trimming: 0.01
+  aipw:
+    cross_fit_folds: 5
+  t_learner:
+    hidden_dim: 128
+    num_layers: 2
+
+neural_cate:
+  feature_dim: 64
+  treatment_dim: 1
+  hidden_dim: 256
+  learning_rate: 1.0e-3
+  epochs: 100
+
+sensitivity:
+  gamma_range: [1.0, 3.0]
+  gamma_steps: 20

@@ -1,0 +1,25 @@
+# made by murari ambati
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "screenroute-clinical"
+version = "0.1.0"
+description = "Clinical integration layer for ScreenRoute"
+requires-python = ">=3.11"
+dependencies = [
+    "fhir.resources>=7.1",
+    "fhirclient>=4.2",
+    "pydicom>=2.4",
+    "httpx>=0.27",
+    "pydantic>=2.7",
+    "python-jose[cryptography]>=3.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "respx>=0.21"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"

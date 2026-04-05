@@ -1,0 +1,118 @@
+# made by murari ambati
+version: "3.9"
+
+services:
+  # ── PostgreSQL + TimescaleDB ──
+  postgres:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_DB: screenroute
+      POSTGRES_USER: screenroute
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_in_production}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/configs/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U screenroute"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Redis ──
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── HAPI FHIR Server ──
+  fhir:
+    image: hapiproject/hapi:latest
+    ports:
+      - "8080:8080"
+    environment:
+      hapi.fhir.default_encoding: json
+      hapi.fhir.allow_multiple_delete: "true"
+      hapi.fhir.reuse_cached_search_results_millis: "60000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ── Orthanc DICOM PACS ──
+  orthanc:
+    image: orthancteam/orthanc:24.5.1
+    ports:
+      - "8042:8042"
+      - "4242:4242"
+    volumes:
+      - orthanc_data:/var/lib/orthanc/db
+      - ./infrastructure/configs/orthanc.json:/etc/orthanc/orthanc.json:ro
+    environment:
+      ORTHANC__REGISTERED_USERS: |
+        {"orthanc": "changeme"}
+
+  # ── Backend (FastAPI) ──
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/app/backend
+      - ./ml:/app/ml
+      - ./clinical:/app/clinical
+      - ./simulation:/app/simulation
+      - ./data/demo:/app/data/demo:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
+
+  # ── Celery Worker ──
+  celery_worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/app/backend
+      - ./ml:/app/ml
+      - ./clinical:/app/clinical
+      - ./simulation:/app/simulation
+    depends_on:
+      - redis
+      - postgres
+    command: celery -A backend.app.workers.celery_app worker --loglevel=info --concurrency=2
+
+  # ── Frontend (Next.js) ──
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+      NEXT_PUBLIC_WS_URL: ws://localhost:8000/ws
+    depends_on:
+      - backend
+    command: npm run dev
+
+volumes:
+  postgres_data:
+  redis_data:
+  orthanc_data:

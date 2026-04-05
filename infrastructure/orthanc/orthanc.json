@@ -1,0 +1,32 @@
+{
+  "DicomWeb": {
+    "Enable": true,
+    "Root": "/dicom-web/"
+  },
+  "RemoteAccessAllowed": true,
+  "AuthenticationEnabled": false,
+  "RegisteredUsers": {
+    "screenroute": "screenroute-dev"
+  },
+  "HttpPort": 8042,
+  "DicomPort": 4242,
+  "StorageDirectory": "/var/lib/orthanc/db",
+  "IndexDirectory": "/var/lib/orthanc/db",
+  "MaximumPatientCount": 0,
+  "MaximumStorageSize": 0,
+  "StableAge": 60,
+  "Name": "ScreenRoute PACS",
+  "ConcurrentJobs": 4,
+  "KeepAlive": true,
+  "StorageCompression": true,
+  "DicomScuPreferredTransferSyntaxes": [
+    "1.2.840.10008.1.2.1",
+    "1.2.840.10008.1.2.4.70",
+    "1.2.840.10008.1.2.4.80",
+    "1.2.840.10008.1.2"
+  ],
+  "UserMetadata": {
+    "CreatedBy": 1024
+  },
+  "OverwriteInstances": true
+}
